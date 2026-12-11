@@ -1,51 +1,82 @@
 # Customer Segmentation using K-Means Clustering and PCA
 
-**Author:** Itisha Maheshwari 
-
-**Registration Number:** 23BCE10851 
-
-**Application Number:** IN26011626
-
-**Batch Number:** 1A
-
-**Email ID:** itisha.23bce10851@vitbhopal.ac.in  
+An unsupervised learning project that segments mall customers into distinct behavioral groups using K-Means clustering on demographic, income, and spending data, and visualizes the segments in two dimensions with Principal Component Analysis (PCA).
 
 ## Objective
-The objective of this project is to segment mall customers into distinct behavioral groups based on demographic details, annual income, and spending scores using K-Means clustering, and visualize the segments in 2D using Principal Component Analysis (PCA)[cite: 2].
 
-## Dataset Link
-- [Kaggle: Mall Customer Segmentation Dataset](https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)[cite: 2]
+Group customers into meaningful segments that could support targeted marketing, and visualize the cluster structure in 2D.
 
-## Libraries Used
-- `pandas`
-- `numpy`
-- `matplotlib`
-- `seaborn`
-- `scikit-learn`
-- `kaggle`
+## Dataset
+
+- **Source:** [Kaggle: Mall Customer Segmentation](https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)
+- **Numerical features:** `Age`, `Annual Income`, `Spending Score`
+- **Categorical feature:** `Gender`
+- **Dropped:** `CustomerID` (non-informative identifier)
 
 ## Methodology
-1. **Data Understanding**: Identified numerical (`Age`, `Annual Income`, `Spending Score`) and categorical (`Gender`) attributes[cite: 2].
-2. **Data Preprocessing**:
-   - Confirmed zero missing values[cite: 2].
-   - Dropped non-informative identifier `CustomerID`[cite: 2].
-   - Binary encoded `Gender` (`Male`: 1, `Female`: 0)[cite: 2].
-   - Standardized features using `StandardScaler`[cite: 2].
-3. **Model Development**:
-   - Used the Elbow Method (WCSS) to select optimal clusters ($K = 5$)[cite: 2].
-   - Trained `KMeans` with $K = 5$ to assign cluster labels[cite: 2].
-   - Applied `PCA(n_components=2)` for dimensionality reduction[cite: 2].
-4. **Visualization**: Plotted the Elbow Curve, Customer Segment distributions, and 2D PCA Cluster projections[cite: 2].
+
+### 1. Data Understanding
+Identified the numerical and categorical attributes and confirmed there were no missing values.
+
+### 2. Preprocessing
+- Dropped `CustomerID`.
+- Binary encoded `Gender` (Male = 1, Female = 0).
+- Standardized all features with `StandardScaler`, since K-Means and PCA are both sensitive to feature scale.
+
+### 3. Model Development
+- **Choosing K:** used the Elbow Method (within-cluster sum of squares, WCSS) to select **K = 5**.
+- **Clustering:** trained `KMeans` with K = 5 to assign cluster labels.
+- **Dimensionality reduction:** applied `PCA(n_components=2)` to project the data into two dimensions for visualization.
+
+### 4. Visualization
+Elbow curve, customer segment distributions, and a 2D PCA projection colored by cluster.
 
 ## Results
-- **Optimal Clusters ($K$):** 5 distinct customer groups[cite: 2].
-- **PCA Variance Explained:** Component 1 (33.69%) + Component 2 (26.23%) = **59.92% Total Variance Explained**[cite: 2].
-- **Segments Identified**:
-  1. *High Income, High Spending*: Target VIP Customers.
-  2. *High Income, Low Spending*: Potential growth segment.
-  3. *Low Income, High Spending*: Impulsive shoppers.
-  4. *Low Income, Low Spending*: Frugal shoppers.
-  5. *Average Income, Moderate Spending*: Mainstream baseline customers.
 
-## Conclusion
-Combining K-Means clustering with PCA enables effective multidimensional customer segmentation for targeted marketing campaigns[cite: 2]. While K-Means is restricted by spherical cluster assumptions, PCA effectively simplifies high-dimensional feature spaces for clear business insight[cite: 2].
+- **Optimal number of clusters:** 5
+- **PCA variance explained:** PC1 = 33.69%, PC2 = 26.23%, **total = 59.92%**
+
+### Segments Identified
+
+| Segment | Profile | Business interpretation |
+|---|---|---|
+| 1 | High income, high spending | Top-value customers; priority for loyalty programs |
+| 2 | High income, low spending | Growth opportunity; potential for targeted offers |
+| 3 | Low income, high spending | Enthusiastic spenders; responsive to promotions |
+| 4 | Low income, low spending | Price-sensitive customers |
+| 5 | Average income, moderate spending | Mainstream baseline customers |
+
+<!-- Add your plots: elbow curve and PCA cluster projection -->
+
+## Key Takeaways
+
+- Combining K-Means with PCA gives both a segmentation and an interpretable 2D picture of it.
+- Since the first two components explain about 60% of the variance, the 2D plot is a simplified view and some of the cluster separation is not visible in it.
+
+## Limitations
+
+- **Spherical cluster assumption:** K-Means works best on roughly spherical, similarly sized clusters and may mislabel irregular shapes.
+- **Choice of K:** the elbow method is somewhat subjective. The choice of K = 5 was not cross-checked with another metric.
+- **Small dataset:** the dataset is small, and the segment labels are interpretations of the cluster profiles, not ground truth.
+
+## Future Work
+
+- Validate K using silhouette score alongside the elbow method.
+- Compare K-Means with Hierarchical Clustering and DBSCAN.
+- Report cluster centroids in original units (age, income, spending score) to support the segment descriptions.
+- Test whether including `Age` and `Gender` changes the segments compared with clustering on income and spending score alone.
+
+## Tech Stack
+
+Python, pandas, NumPy, scikit-learn, Matplotlib, Seaborn
+
+## How to Run
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+pip install pandas numpy matplotlib seaborn scikit-learn
+jupyter notebook
+```
+
+Download the dataset from the Kaggle link above and place it in the project folder before running the notebook.
